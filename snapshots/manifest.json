@@ -1,0 +1,23 @@
+{
+  "last_checked_utc": "2026-12-07T05:44:23Z",
+  "pages": {
+    "supported-regions": {
+      "url": "https://www.anthropic.com/legal/supported-regions",
+      "sha256": "5ce8fd94621e46d623b35b14f0ba4fc4f6b92eff36e4025b0ebc2a5b2520b114",
+      "last_checked_utc": "2026-12-07T05:44:23Z",
+      "last_changed_utc": "2026-12-07T05:44:23Z"
+    },
+    "usage-policy": {
+      "url": "https://www.anthropic.com/legal/aup",
+      "sha256": "ddcd569571b66acbc9ec65ccaace6ade15a5743f69fdde2e9242ebf6a3b130ca",
+      "last_checked_utc": "2026-12-07T05:44:23Z",
+      "last_changed_utc": "2026-12-07T05:44:23Z"
+    },
+    "consumer-terms": {
+      "url": "https://www.anthropic.com/legal/consumer-terms",
+      "sha256": "f65bdf586cae3819542fe7e62c3e06a41060041dcf672be59795110ca4e6cc36",
+      "last_checked_utc": "2026-12-07T05:44:23Z",
+      "last_changed_utc": "2026-12-07T05:44:23Z"
+    }
+  }
+}
