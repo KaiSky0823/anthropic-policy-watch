@@ -13,11 +13,12 @@
   2. **仅在有实质变动时开 Issue**：首次初始化基线仅自动提交 `snapshots/`，**不会**误开告警 Issue；后续仅当已有旧快照且归一化正文发生实质变化时，提交快照并创建带 `policy-change` 标签的 Issue（附带最多 120 行的 `unified_diff` 摘要与原链接）。
   3. **每周一 `12:00 JST`**：本地巡检脚本仅查询 `https://api.github.com/repos/<owner>/<repo>/issues?labels=policy-change&state=open`，发现未关闭的 `policy-change` Issue 即触发本地提醒。
 
-## 2. 本地防呆保护锁
+## 2. 本地防呆保护锁与异常页拦截
 
-`scripts/check_policy_pages.py` 仅使用 Python 3 标准库，且内置强制防呆锁：
-- 仅当 `GITHUB_ACTIONS=true` 或显式传入 `--allow-network-in-cloud` 时才允许执行真实 HTTP 请求；
-- 在本机直接运行 `python3 scripts/check_policy_pages.py` 会立即拒绝联网，返回非零退出码并提示：`禁止在本机直连探测 Anthropic 官网，仅限 GitHub Actions 云端运行`。
+`scripts/check_policy_pages.py` 仅使用 Python 3 标准库，且内置三层防护：
+- **云端执行硬锁**：必须检测到环境变量 `GITHUB_ACTIONS == "true"` 才允许执行真实 HTTP 请求（无任何本地命令行绕过参数）；
+- 在本机直接运行 `python3 -B scripts/check_policy_pages.py` 会立即拒绝联网，返回非零退出码并提示：`禁止在本机直连探测 Anthropic 官网，仅限 GitHub Actions 云端运行（需 GITHUB_ACTIONS=true）`；
+- **全页校验后原子落盘**：所有页面均先在内存中抓取、剥离脚本/动态属性并校验最小正文长度（≥800 字符、≥15 行）且未命中 Cloudflare/反爬质询页特征后，才使用临时文件 + `os.replace` 原子写入 `snapshots/*.txt` 与 `manifest.json`；任意单页失败则全量中止、零写入。
 
 ## 3. 启用步骤
 
@@ -38,9 +39,10 @@
 
 ## 4. 本地离线测试（零网络请求）
 
-本机仅允许运行纯离线单元测试（静态 HTML 夹具）：
+本机仅允许运行纯离线单元测试与内置 `--self-test`（静态 HTML 夹具 + 临时目录，加 `-B` 避免生成 `__pycache__`）：
 
 ```bash
-python3 -m py_compile scripts/check_policy_pages.py tests/test_check_policy_pages.py
-python3 -m unittest discover -s tests -v
+python3 -B -m py_compile scripts/check_policy_pages.py tests/test_check_policy_pages.py
+python3 -B -m unittest discover -s tests -v
+python3 -B scripts/check_policy_pages.py --self-test
 ```
