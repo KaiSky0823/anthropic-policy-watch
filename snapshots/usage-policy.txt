@@ -11,7 +11,7 @@ Download PDF
 02High-risk Use Case Requirements
 03Additional Use Case Guidelines
 Effective
-Nov 12, 2026
+Dec 8, 2026
 Type
 Policy
 Audience
@@ -55,6 +55,11 @@ Bypass security controls such as authentication systems, endpoint protection, or
 Create or distribute malware, ransomware, or other types of malicious code
 Conduct denial-of-service attacks, or develop tools for denial-of-service attacks or managing botnets
 This section does not prohibit security research, testing, or tool development conducted on systems you own or operate, with the authorization of the system owner, or within the scope of an authorized bug bounty program or vulnerability disclosure policy, provided the activity complies with applicable law. For work covered by our real-time cyber safeguards, users may apply for adjusted access through our Cyber Verification Program.
+Do Not Develop Cryptographic Attacks
+This includes using our products or services to:
+Develop novel or improved methods to break widely used cryptography deployed in real-world systems, including legacy or deprecated schemes
+Develop novel or improved techniques for solving the mathematical problems that widely deployed cryptography relies on for its security
+This section does not prohibit learning about, teaching, or explaining published work, using or implementing cryptography, designing new cryptographic schemes, or unrelated mathematical research, provided these activities are not used for the purposes prohibited above.
 Do Not Develop or Design Weapons
 This includes using our products or services to:
 Develop, produce, modify, design, or test weapons, explosives, dangerous materials, weapons functionalities of weapons systems, or other systems, including retrofitted hardware, designed to deliver lethal or destructive force
